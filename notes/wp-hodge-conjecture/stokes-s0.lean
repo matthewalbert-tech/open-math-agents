@@ -290,9 +290,10 @@ theorem integral_param1 (F : Param 1 → ℂ) :
       exact ⟨h0 0, by simpa using h1⟩
     · rintro ⟨h0, h1⟩
       exact ⟨fun _ => h0, by simpa using h1⟩
-  rw [← ((volume_preserving_funUnique (Fin 1) ℝ).symm _).setIntegral_preimage_emb
-      (MeasurableEquiv.measurableEmbedding _), hpre, intervalIntegral.integral_of_le zero_le_one,
-    ← integral_Icc_eq_integral_Ioc]
+  have hmp := ((volume_preserving_funUnique (Fin 1) ℝ).symm _).setIntegral_preimage_emb
+    (MeasurableEquiv.funUnique (Fin 1) ℝ).symm.measurableEmbedding F (stdSimplex 1)
+  refine hmp.symm.trans ?_
+  rw [hpre, intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
   simp only [hsymm]
 
 /-- The exterior derivative of a 0-form, on one tangent vector. -/
